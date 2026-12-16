@@ -1,0 +1,21 @@
+office_id,office_name,city,region,lat,lon,source
+OF01,Springfield Headquarters,Springfield,Central,39.833,-89.640,IDNR offices page
+OF02,Region I Office (Black Hawk SHS),Rock Island,Northwest,41.466,-90.573,IDNR offices page
+OF03,Region II Office (James Pate Philip SP),Bartlett,Northeast,41.982,-88.215,IDNR offices page
+OF04,Region III Office (Clinton Lake),DeWitt,East Central,40.170,-88.785,IDNR contact list
+OF05,Region IV Office (Pere Marquette SP),Grafton,West Central,38.972,-90.543,IDNR contact list
+OF06,Region V Office,Benton,South,38.003,-88.918,IDNR offices page
+OF07,Charleston District Office,Charleston,East Central,39.484,-88.176,IDNR staff page
+OF08,Savanna District Office (Mississippi Palisades SP),Savanna,Northwest,42.134,-90.160,IDNR staff page
+OF09,Victoria District Office (Snakeden Hollow SFWA),Victoria,Northwest,41.033,-90.097,IDNR staff page
+OF10,Jake Wolf Memorial Fish Hatchery,Topeka,Central,40.412,-89.872,placeholder
+OF11,Little Grassy Fish Hatchery,Makanda,South,37.633,-89.140,placeholder
+OF12,LaSalle Fish Hatchery,Marseilles,Northeast,41.248,-88.668,placeholder
+OF13,Silver Springs SFWA Office,Yorkville,Northeast,41.630,-88.520,placeholder
+OF14,Carlyle Lake Office (Eldon Hazlet SRA),Carlyle,South,38.660,-89.330,placeholder
+OF15,Lake Shelbyville Office (Eagle Creek SRA),Findlay,East Central,39.450,-88.720,placeholder
+OF16,Kickapoo SRA Office,Oakwood,East Central,40.138,-87.740,placeholder
+OF17,Sterling District Office,Sterling,Northwest,41.790,-89.700,placeholder
+OF18,Pittsfield District Office,Pittsfield,West Central,39.608,-90.805,placeholder
+OF19,Lake Michigan Program (North Point Marina),Winthrop Harbor,Northeast,42.482,-87.803,placeholder
+OF20,Gibson City District Office,Gibson City,East Central,40.466,-88.375,placeholder

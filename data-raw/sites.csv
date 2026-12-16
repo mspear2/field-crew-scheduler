@@ -1,0 +1,81 @@
+site_id,site_name,waterbody_type,county,lat,lon
+S001,Illinois River - La Grange Pool at Havana,River,Mason,40.300,-90.065
+S002,Illinois River - Peoria Pool at Peoria,River,Peoria,40.690,-89.585
+S003,Illinois River - Starved Rock Pool,River,LaSalle,41.320,-88.990
+S004,Illinois River - Marseilles Pool,River,LaSalle,41.328,-88.710
+S005,Illinois River - Dresden Pool,River,Grundy,41.398,-88.280
+S006,Illinois River - Alton Pool at Grafton,River,Jersey,38.968,-90.430
+S007,Illinois River - La Grange Lock and Dam,River,Brown,39.940,-90.533
+S008,Mississippi River - Pool 13 at Savanna,River,Carroll,42.090,-90.160
+S009,Mississippi River - Pool 16 at Rock Island,River,Rock Island,41.512,-90.580
+S010,Mississippi River - Pool 19 at Nauvoo,River,Hancock,40.550,-91.385
+S011,Mississippi River - Pool 26 at Alton,River,Madison,38.885,-90.180
+S012,Mississippi River - Open River at Chester,River,Randolph,37.900,-89.840
+S013,Ohio River at Metropolis,River,Massac,37.150,-88.730
+S014,Ohio River - Smithland Pool at Golconda,River,Pope,37.365,-88.485
+S015,Wabash River at Mount Carmel,River,Wabash,38.410,-87.755
+S016,Kaskaskia River at Vandalia,River,Fayette,38.960,-89.090
+S017,Kaskaskia River at Fayetteville,River,St. Clair,38.378,-89.795
+S018,Rock River at Oregon,River,Ogle,42.012,-89.330
+S019,Rock River at Prophetstown,River,Whiteside,41.672,-89.938
+S020,Fox River at Yorkville,River,Kendall,41.642,-88.445
+S021,Fox River at Algonquin,River,McHenry,42.166,-88.292
+S022,Kankakee River at Momence,River,Kankakee,41.162,-87.662
+S023,Kankakee River at Wilmington,River,Will,41.308,-88.148
+S024,Des Plaines River at Joliet,River,Will,41.523,-88.090
+S025,Sangamon River at Monticello,River,Piatt,40.030,-88.573
+S026,Sangamon River at Petersburg,River,Menard,40.012,-89.848
+S027,Big Muddy River at Murphysboro,River,Jackson,37.750,-89.350
+S028,Little Wabash River at Carmi,River,White,38.090,-88.160
+S029,Embarras River at Ste. Marie,River,Jasper,38.930,-88.020
+S030,Vermilion River at Oglesby,Stream,LaSalle,41.292,-89.060
+S031,Mackinaw River near Mackinaw,Stream,Tazewell,40.553,-89.330
+S032,Spoon River at Seville,Stream,Fulton,40.490,-90.340
+S033,La Moine River at Ripley,Stream,Brown,40.027,-90.632
+S034,Middle Fork Vermilion River,Stream,Vermilion,40.230,-87.745
+S035,Salt Fork Vermilion River at Homer,Stream,Champaign,40.060,-87.950
+S036,Kishwaukee River at Belvidere,Stream,Boone,42.258,-88.842
+S037,Pecatonica River at Freeport,Stream,Stephenson,42.300,-89.620
+S038,Apple River at Hanover,Stream,Jo Daviess,42.256,-90.280
+S039,Green River at Geneseo,Stream,Henry,41.452,-90.150
+S040,Iroquois River at Watseka,Stream,Iroquois,40.778,-87.735
+S041,Cache River near Ullin,Stream,Pulaski,37.280,-89.180
+S042,Macoupin Creek near Kane,Stream,Jersey,39.190,-90.350
+S043,Shoal Creek near Breese,Stream,Clinton,38.610,-89.495
+S044,Lusk Creek near Eddyville,Stream,Pope,37.500,-88.550
+S045,Big Bureau Creek at Princeton,Stream,Bureau,41.365,-89.500
+S046,Lake Shelbyville,Lake,Shelby,39.430,-88.770
+S047,Carlyle Lake,Lake,Clinton,38.650,-89.340
+S048,Rend Lake,Lake,Franklin,38.050,-88.965
+S049,Clinton Lake,Lake,DeWitt,40.160,-88.830
+S050,Lake Springfield,Lake,Sangamon,39.715,-89.600
+S051,Crab Orchard Lake,Lake,Williamson,37.715,-89.100
+S052,Kinkaid Lake,Lake,Jackson,37.795,-89.450
+S053,Lake of Egypt,Lake,Williamson,37.600,-88.930
+S054,Fox Chain O'Lakes,Lake,Lake,42.430,-88.180
+S055,Shabbona Lake,Lake,DeKalb,41.740,-88.865
+S056,Lake Storey,Lake,Knox,40.985,-90.400
+S057,Evergreen Lake,Lake,McLean,40.640,-89.030
+S058,Banner Marsh,Lake,Fulton,40.530,-89.850
+S059,Emiquon - Thompson Lake,Lake,Fulton,40.350,-90.075
+S060,Lake Chautauqua,Lake,Mason,40.370,-90.010
+S061,Newton Lake,Lake,Jasper,38.920,-88.300
+S062,Sangchris Lake,Lake,Christian,39.630,-89.480
+S063,Lake Jacksonville,Lake,Morgan,39.680,-90.200
+S064,Argyle Lake,Lake,McDonough,40.450,-90.800
+S065,Pierce Lake (Rock Cut SP),Lake,Winnebago,42.345,-88.980
+S066,Lake Le-Aqua-Na,Lake,Stephenson,42.420,-89.830
+S067,Heidecke Lake,Lake,Grundy,41.380,-88.330
+S068,Braidwood Lake,Lake,Will,41.240,-88.220
+S069,Powerton Lake,Lake,Tazewell,40.550,-89.680
+S070,Lake Murphysboro,Lake,Jackson,37.780,-89.385
+S071,Horseshoe Lake (Alexander County),Lake,Alexander,37.140,-89.340
+S072,Mermet Lake,Lake,Massac,37.270,-88.850
+S073,Forbes Lake,Lake,Marion,38.720,-88.760
+S074,East Fork Lake,Lake,Richland,38.760,-88.050
+S075,Mill Creek Lake,Lake,Clark,39.360,-87.780
+S076,Lake Vermilion,Lake,Vermilion,40.160,-87.650
+S077,Lake Lou Yaeger,Lake,Montgomery,39.200,-89.600
+S078,Coffeen Lake,Lake,Montgomery,39.050,-89.400
+S079,Pittsfield Lake,Lake,Pike,39.620,-90.760
+S080,Lake Michigan at Waukegan Harbor,Lake,Lake,42.362,-87.812

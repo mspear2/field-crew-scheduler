@@ -1,0 +1,8 @@
+data/*.sqlite
+.Renviron
+.Rproj.user
+rsconnect/
+digest.html
+digest_files/
+email-preview/
+.output_metadata.json

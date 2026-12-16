@@ -1,0 +1,167 @@
+---
+title: "Field crew digest"
+format: email
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+# Weekly digest. Schedule it on Posit Connect for Sunday evening (Schedule
+# panel: weekly, Sunday, for example 6:00 pm). Connect emails the block at the
+# bottom of this file to the people chosen there. The rest of the page is the
+# full report.
+for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(f)
+h <- htmltools::htmlEscape
+pool <- db_connect()
+db_init(pool)
+
+# Sweep the outbox: send anything the app queued but could not deliver.
+swept <- send_pending(pool)
+
+d <- db_read(pool)
+today <- today_local()
+ts <- trip_summary(d, today)
+planned <- ts[ts$status %in% c("open", "filled") & ts$end_date >= today, ]
+planned <- planned[order(planned$trip_date, planned$start_time), ]
+short <- planned[planned$needs > 0, ]
+n_urgent <- sum(short$days_out <= 7)
+
+# For each open request: the best matches (free, with every skill wanted from
+# at least one open helper slot, nearest first) and people who are close but
+# missing a skill.
+sug <- lapply(seq_len(nrow(short)), function(i) suggest_helpers(d, short[i, ]))
+short$best <- vapply(sug, function(s) {
+  if (nrow(s$best) == 0) return('<span style="color:#5c6f6d">Nobody free has every skill</span>')
+  paste(sprintf("%s (%s)", h(s$best$display_name), fmt_drive(s$best$minutes)), collapse = "; ")
+}, character(1))
+short$close <- vapply(sug, function(s) {
+  if (nrow(s$close) == 0) return("")
+  paste(sprintf("%s (%s, no %s)", h(s$close$display_name), fmt_drive(s$close$minutes),
+                h(s$close$skills_missing)), collapse = "; ")
+}, character(1))
+
+# Email clients ignore stylesheets, so tables carry their styles inline.
+email_table <- function(df) {
+  cell <- 'style="padding:7px 12px 7px 0;border-bottom:1px solid #e3e9e8;vertical-align:top"'
+  head <- paste(sprintf('<th %s align="left"><span style="font-size:11px;color:#5c6f6d;text-transform:uppercase">%s</span></th>',
+                        cell, names(df)), collapse = "")
+  body <- paste(apply(df, 1, function(r) {
+    paste0("<tr>", paste(sprintf("<td %s>%s</td>", cell, r), collapse = ""), "</tr>")
+  }), collapse = "")
+  sprintf('<table style="border-collapse:collapse;font-size:14px;width:100%%"><tr>%s</tr>%s</table>',
+          head, body)
+}
+
+short_tbl <- data.frame(
+  When = paste0(fmt_span(short$trip_date, short$end_date),
+                ifelse(short$days_out <= 7, ' <strong style="color:#c4472d">this week</strong>', "")),
+  Where = sprintf("<strong>%s</strong><br>%s, led by %s", h(short$site_name), h(short$survey_type),
+                  h(short$requester)),
+  `Still needed` = gsub("; ", "<br>", h(short$open_slots)),
+  `Best matches` = short$best, `Close by, missing a skill` = short$close, check.names = FALSE)
+
+planned_tbl <- data.frame(
+  When = sprintf("%s<br><span style=\"color:#5c6f6d\">%s start</span>",
+                 fmt_span(planned$trip_date, planned$end_date), planned$start_time),
+  Where = sprintf("<strong>%s</strong><br>%s", h(planned$site_name), h(planned$survey_type)),
+  Lead = h(planned$requester),
+  Crew = ifelse(nzchar(planned$roster), h(planned$roster),
+                '<span style="color:#5c6f6d">Nobody yet</span>'),
+  Status = ifelse(planned$needs == 0, "Full",
+                  sprintf('<strong style="color:#c4472d">Needs %d</strong>', planned$needs)),
+  check.names = FALSE)
+
+subject <- sprintf("Weekly crew digest: %d open request%s, %d trip%s planned", nrow(short),
+                   if (nrow(short) == 1) "" else "s", nrow(planned),
+                   if (nrow(planned) == 1) "" else "s")
+
+# Optional personal digests by SMTP (one email per person, trips near them).
+personal_on <- smtp_configured() && Sys.getenv("SCHED_PERSONAL_DIGEST", "false") == "true"
+n_personal <- 0
+if (personal_on) {
+  for (id in d$users$user_id[d$users$active == 1]) {
+    e <- personal_digest(d, id)
+    if (!is.null(e)) {
+      queue_notification(pool, id, "digest", e)
+      n_personal <- n_personal + 1
+    }
+  }
+  send_pending(pool)
+}
+example <- NULL
+for (id in d$users$user_id) {
+  example <- personal_digest(d, id)
+  if (!is.null(example)) { example_name <- d$users$display_name[d$users$user_id == id]; break }
+}
+waiting <- sum(is.na(db_read(pool)$notifications$sent_at))
+pool::poolClose(pool)
+```
+
+Generated `r format(Sys.time(), "%A %B %d, %Y at %H:%M", tz = sched_tz())`.
+
+## Open requests
+
+`r nrow(short)` trips still need `r sum(short$needs)` helpers. `r n_urgent` of them leave within the next seven days.
+
+```{r}
+#| results: asis
+if (nrow(short)) cat(email_table(short_tbl)) else cat("Every planned trip has a full crew.")
+```
+
+## All planned activity
+
+```{r}
+#| results: asis
+if (nrow(planned)) cat(email_table(planned_tbl)) else cat("No trips are planned.")
+```
+
+## Email delivery
+
+```{r}
+#| results: asis
+cat(sprintf("- Outbox sweep: %d email(s) sent this run, %d still waiting.\n", swept, waiting))
+cat(if (smtp_configured()) "- SMTP is configured.\n" else
+  "- SMTP is not configured, so app emails (request posted, request filled) are waiting in the outbox.\n")
+cat(if (personal_on) sprintf("- Personal digests sent to %d people.\n", n_personal) else
+  "- Personal digests are off (set SCHED_PERSONAL_DIGEST=true once SMTP works).\n")
+```
+
+### What a personal digest looks like
+
+```{r}
+#| results: asis
+if (!is.null(example)) {
+  cat(sprintf("Example for %s. Subject: **%s**\n\n", example_name, example$subject))
+  cat('<div style="border:1px solid #e3e9e8;border-radius:8px;padding:18px;max-width:600px">',
+      example$body_html, "</div>")
+}
+```
+
+::: {.email}
+
+::: {.subject}
+`r subject`
+:::
+
+::: {.email-scheduled}
+`r nrow(planned) > 0`
+:::
+
+```{r}
+#| results: asis
+h3 <- function(x) sprintf('<h3 style="font-size:16px;margin:22px 0 6px">%s</h3>', x)
+cat(sub("max-width:560px", "max-width:760px", email_shell(
+  sprintf("%d open request%s, %d trip%s planned", nrow(short), if (nrow(short) == 1) "" else "s",
+          nrow(planned), if (nrow(planned) == 1) "" else "s"),
+  paste0(
+    h3("Open requests"),
+    if (nrow(short)) paste0(
+      "<p>Best matches are free those days and have every skill wanted from at least one open helper slot, nearest first. The last column lists free people within a 90-minute drive who are missing a skill, in case there is flexibility or their skills are out of date.</p>",
+      email_table(short_tbl)) else "<p>Every planned trip has a full crew.</p>",
+    h3("All planned activity"), email_table(planned_tbl)))))
+```
+
+:::
